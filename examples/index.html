@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kite / Robin · Portrait Studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="logo">
+<svg viewBox="0 0 44 44" width="37" height="37" fill="#e94b29" aria-hidden="true"><path d="M3 16 40 2 15 23Z"/><path d="M17 25 41 5 30 38Z" fill="#ff7341"/><path d="M14 26c1 10-10 5-10 15" fill="none" stroke="#e94b29" stroke-width="2.6"/></svg>
+Kite<span>v0.1</span></div>
+<div class="brand">PORTRAIT STUDIO</div>
+<div class="end"><button id="lang">EN</button><button id="save" title="导出透明全图 · Full-size transparent portrait"><svg viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M4 15v5h16v-5"/></svg><span data-en="Full PNG">导出全图 PNG</span></button></div></header>
+<main>
+<div class="work">
+<section id="stage" aria-label="Robin">
+ <svg id="wind" viewBox="0 0 900 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle cx="450" cy="346" r="277" fill="#fdf1ce" opacity=".86"/>
+  <g fill="none" stroke="#fff" opacity=".56">
+    <circle cx="450" cy="346" r="294"/>
+    <path d="M-45 541Q230 540 588 236T965 46" stroke-dasharray="6 8"/>
+    <path d="M-25 564Q240 574 604 255T965 63" opacity=".45"/>
+    <path d="M-40 415Q315 485 600 310T950 180"/>
+  </g>
+  <g fill="#fffae8"><path d="m724 122 5 12 12 4-12 4-5 13-4-13-13-4 13-4Z"/>
+  <path d="m104 338 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+  <path d="m817 369 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+  <g fill="#fff7e0" opacity=".54">
+   <path d="M0 496q32-53 80-23 27-24 49-9 34-81 109-29l73 44L0 552ZM900 322q-45-29-86 24-50-8-76 17-45-18-82 20l244-22Z"/>
+   <path d="M0 509q36-32 90-13 53-22 88-6 39-32 83-26L0 564ZM900 520q-55-20-80 12-68-60-132 2-52-7-82 16l294 28Z"/>
+  </g>
+ </svg>
+ <canvas width="1200" height="1080"></canvas>
+ <div class="plate"><small>01 / AIRMAIL</small><strong>Robin</strong></div>
+ <button class="zoom" id="zoom" data-en="Close-up" aria-pressed="false">近景</button>
+ <div id="sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6 2.2 2.2M20 4l-2.2 2.2M6.2 17.8 4 20"/></svg></div>
+ <div class="segment" id="drag"><button data-drag="light" aria-pressed="true" data-en="Move light">拖动移灯</button><button data-drag="head" aria-pressed="false" data-en="Turn head">拖动转头</button></div>
+ <div id="error" role="alert" hidden></div>
+</section>
+<div class="transport">
+ <button id="play" aria-label="Play / Pause"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4L20 12L6 20Z"/></svg></button>
+ <output id="stamp">0.00</output>
+ <input type="range" id="time" min="0" max="8" value="0" step=".01" aria-label="Time">
+ <span>8.00 s</span>
+</div>
+</div>
+<aside>
+ <div class="heading"><h1 data-en="Inspector">参数面板</h1>
+ <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 10A9 9 0 1 1 5 18"/></svg><span data-en="Reset">重置</span></button></div>
+ <div class="group">
+ <h2 data-en="Rendering">渲染</h2>
+ <div class="segment" id="modes"><button data-mode="flat" data-en="Base" aria-pressed="false">原画</button><button data-mode="normals" data-en="Normals" aria-pressed="false">法线</button><button data-mode="materials" data-en="IDs" aria-pressed="false">材质</button><button data-mode="lit" data-en="Lit" aria-pressed="true">光照</button></div>
+ <div id="legend" hidden></div>
+ <label class="toggle"><span data-en="Surface shading">分材质着色</span><input id="materials" type="checkbox" checked></label>
+ <label class="toggle"><span data-en="Cast shadows">动态投影</span><input id="shadows" type="checkbox" checked></label>
+ <label class="toggle"><span data-en="Show mesh">显示网格</span><input id="wire" type="checkbox"></label>
+ <label class="toggle"><span data-en="Pilot cap">飞行帽</span><input id="cap" type="checkbox" checked></label>
+ </div>
+ <div class="group">
+ <h2 data-en="Pose">姿态</h2>
+ <div class="segment" id="poses">
+  <button data-pose="-20,0" data-en="Left">左转</button>
+  <button data-pose="0,0" data-en="Front">正面</button>
+  <button data-pose="20,0" data-en="Right">右转</button>
+  <button data-pose="0,-10" data-en="Down">低头</button>
+  <button data-pose="0,10" data-en="Up">抬头</button>
+  <button data-pose="20,-10" data-en="Tilt R">右低</button>
+ </div>
+ <label class="control"><span data-en="Yaw">转头</span><output></output><input type="range" id="yaw" min="-20" max="20" step=".1"></label>
+ <label class="control"><span data-en="Pitch">俯仰</span><output></output><input type="range" id="pitch" min="-10" max="10" step=".1"></label>
+ <label class="control"><span data-en="Blink">闭眼</span><output></output><input type="range" id="blink" min="0" max="1" step=".01"></label>
+ </div>
+ <div class="group">
+ <h2 data-en="Light">灯光</h2>
+ <label class="control"><span data-en="Intensity">光照强度</span><output></output><input type="range" id="intensity" min="0" max="1.25" step=".01"></label>
+ <button id="sweep" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-32 12 12)"/></svg><span data-en="Sweep light">自动扫光</span></button>
+ </div>
+</aside>
+</main>
+<footer><span id="stats"></span><span data-en="Space to play · Drag on the canvas">空格播放 · 在画面上拖动</span></footer>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
